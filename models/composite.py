@@ -1,5 +1,5 @@
-from composant_ventes import ComposantVentes
-from registre_ventes import RegistreVentes
+from models.composant_ventes import ComposantVentes
+from models.registre_ventes import RegistreVentes
 
 
 class Composite(ComposantVentes):
