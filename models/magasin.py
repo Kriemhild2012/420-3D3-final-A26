@@ -23,6 +23,8 @@ from registre_ventes import RegistreVentes
 
 if __name__ == "__main__":
 
+    # enlever les « models. » des import des fichiers composite.py, feuille.py si vous voulez le lancer
+
     registre = RegistreVentes()     #Essaie avec une instance et non un appel direct à la classe
 
     registre.enregistrer("Alice",  59.99, "Jeux vidéo")
