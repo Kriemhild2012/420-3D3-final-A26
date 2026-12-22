@@ -25,3 +25,9 @@ class Composite(ABC, ComposantVentes):
 
 class Succursale(Composite):
     pass
+
+class Region(Composite):
+    pass
+
+class Compagnie(Composite):
+    pass
