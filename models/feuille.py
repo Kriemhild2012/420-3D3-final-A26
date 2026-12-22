@@ -15,9 +15,12 @@ class Employe(Feuille):
     def ventes_totales(self, registre: RegistreVentes) -> float:
         return registre.ventes_par_employe(self.nom)
 
+    '''
     def enregistrer_vente(self, montant: float, categorie: str, registre: RegistreVentes) -> None:
         self._ventes += montant
         registre.enregistrer(self.nom, montant, categorie)
+    ''' #Ceci était un essaie pour faire en sorte que l'employe se rajoute lui meme dans le registre de vente, 
+        #mais il faut que ce soit le magasin qui le fasse.
 
     def afficher(self, indent: int = 0, registre: RegistreVentes = None) -> None:
         prefix = "  " * indent

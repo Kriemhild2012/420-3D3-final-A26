@@ -23,19 +23,26 @@ from registre_ventes import RegistreVentes
 
 if __name__ == "__main__":
 
-    registre = RegistreVentes()
+    registre = RegistreVentes()     #Essaie avec une instance et non un appel direct à la classe
+
+    registre.enregistrer("Alice",  59.99, "Jeux vidéo")
+    registre.enregistrer("Alice",  24.50, "Cartes à collectionner")
+    registre.enregistrer("Bob",    89.99, "Jeux vidéo")
+    registre.enregistrer("Carol",  44.00, "Jeux de société")
+    registre.enregistrer("Carol",  12.75, "Cartes à collectionner")
+
 
     # Employés
     alice = Employe("Alice")
-    alice.enregistrer_vente(59.99, "Jeux vidéo", registre)
-    alice.enregistrer_vente(24.50, "Cartes à collectionner", registre)
+    # alice.enregistrer_vente(59.99, "Jeux vidéo", registre)
+    # alice.enregistrer_vente(24.50, "Cartes à collectionner", registre)
 
     bob   = Employe("Bob")
-    bob.enregistrer_vente(89.99, "Jeux vidéo", registre)
+    # bob.enregistrer_vente(89.99, "Jeux vidéo", registre)
 
     carol = Employe("Carol")
-    carol.enregistrer_vente(44.00, "Jeux de société", registre)
-    carol.enregistrer_vente(12.75, "Cartes à collectionner", registre)
+    # carol.enregistrer_vente(44.00, "Jeux de société", registre)
+    # carol.enregistrer_vente(12.75, "Cartes à collectionner", registre)
 
     # Succursales
     montreal = Succursale("Montréal-Centre")
