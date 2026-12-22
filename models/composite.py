@@ -1,0 +1,27 @@
+from abc import ABC, abstractmethod
+from .composant_ventes import ComposantVentes
+
+
+class Composite(ABC, ComposantVentes):
+    def __init__(self, nom: str):
+        super().__init__(nom)
+        self._enfants = []
+
+    @abstractmethod
+    def nombre_transactions(self) -> int:
+        return sum(enfant.nombre_transactions() for enfant in self._enfants)
+
+    @abstractmethod
+    def ventes_totales(self) -> float:
+        return sum(enfant.ventes_totales() for enfant in self._enfants)
+
+    @abstractmethod
+    def afficher(self, indent: int = 0) -> None:
+        prefix = "  " * indent
+        print(f"{prefix}🏢 {self.nom} — {self.ventes_totales():.2f} $ ({self.nombre_transactions()} transactions)")
+        for enfant in self._enfants:
+            enfant.afficher(indent + 1)
+
+
+class Succursale(Composite):
+    pass

@@ -1,0 +1,26 @@
+from abc import ABC, abstractmethod
+from .composant_ventes import ComposantVentes
+from magasin import enregistrer_vente
+
+class Feuille(ABC, ComposantVentes):
+    def __init__(self, nom: str, ventes: float, categorie: str):
+        super().__init__(nom)
+        self._ventes = ventes
+        enregistrer_vente(nom, ventes, categorie)
+
+    @abstractmethod
+    def nombre_transactions(self, ventes: list) -> int:
+        count = 0
+        for v in ventes:
+            if v["employe"] == self._nom:
+                count += 1
+        return count
+
+    @abstractmethod
+    def ventes_totales(self, ventes: list) -> float:
+        return self._ventes
+
+    @abstractmethod
+    def afficher(self, indent: int = 0) -> None:
+        prefix = "  " * indent
+        print(f"{prefix}👤 {self.nom} — {self.ventes_totales():.2f} $ ({self.nombre_transactions()} transactions)")
