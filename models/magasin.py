@@ -38,17 +38,18 @@ def historique() -> list:
 # ============================================================
 
 if __name__ == "__main__":
-    # Ventes
-    enregistrer_vente("Alice", 59.99, "Jeux vidéo")
-    enregistrer_vente("Alice", 24.50, "Cartes à collectionner")
-    enregistrer_vente("Bob",   89.99, "Jeux vidéo")
-    enregistrer_vente("Carol", 44.00, "Jeux de société")
-    enregistrer_vente("Carol", 12.75, "Cartes à collectionner")
 
     # Employés
     alice = Employe("Alice")
+    alice.enregistrer_vente(59.99, "Jeux vidéo")
+    alice.enregistrer_vente(24.50, "Cartes à collectionner")
+
     bob   = Employe("Bob")
+    bob.enregistrer_vente(89.99, "Jeux vidéo")
+
     carol = Employe("Carol")
+    carol.enregistrer_vente(44.00, "Jeux de société")
+    carol.enregistrer_vente(12.75, "Cartes à collectionner")
 
     # Succursales
     montreal = Succursale("Montréal-Centre")
@@ -70,5 +71,5 @@ if __name__ == "__main__":
     gamezone.afficher()
     print()
     print(f"Ventes totales : {gamezone.ventes_totales():.2f} $")
-    print(f"Nombre de transactions : {gamezone.nombre_transactions()}")
+    print(f"Nombre de transactions : {gamezone.nombre_transactions(_ventes)}")
     print(f"Totaux par catégorie : {total_par_categorie()}")
