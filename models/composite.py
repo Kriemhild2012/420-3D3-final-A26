@@ -8,8 +8,12 @@ class Composite(ABC, ComposantVentes):
         self._enfants = []
 
     @abstractmethod
-    def nombre_transactions(self) -> int:
-        return sum(enfant.nombre_transactions() for enfant in self._enfants)
+    def ajouter(self, enfant: ComposantVentes) -> None:
+        self._enfants.append(enfant)
+
+    @abstractmethod
+    def nombre_transactions(self, ventes: list) -> int:
+        return sum(enfant.nombre_transactions(ventes) for enfant in self._enfants)
 
     @abstractmethod
     def ventes_totales(self) -> float:
