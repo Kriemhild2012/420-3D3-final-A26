@@ -1,4 +1,5 @@
 from composant_ventes import ComposantVentes
+from registre_ventes import RegistreVentes
 
 
 class Composite(ComposantVentes):
@@ -9,17 +10,17 @@ class Composite(ComposantVentes):
     def ajouter(self, enfant: ComposantVentes) -> None:
         self._enfants.append(enfant)
 
-    def nombre_transactions(self, ventes: list) -> int:
-        return sum(enfant.nombre_transactions(ventes) for enfant in self._enfants)
-    
-    def ventes_totales(self) -> float:
-        return sum(enfant.ventes_totales() for enfant in self._enfants)
+    def nombre_transactions(self, registre: RegistreVentes) -> int:
+        return sum(enfant.nombre_transactions(registre) for enfant in self._enfants)
 
-    def afficher(self, indent: int = 0) -> None:
+    def ventes_totales(self, registre: RegistreVentes) -> float:
+        return sum(enfant.ventes_totales(registre) for enfant in self._enfants)
+
+    def afficher(self, indent: int = 0, registre: RegistreVentes = None) -> None:
         prefix = "  " * indent
-        print(f"{prefix}🏢 {self.nom} — {self.ventes_totales():.2f} $ ({self.nombre_transactions()} transactions)")
+        print(f"{prefix}🏢 {self.nom} — {self.ventes_totales(registre):.2f} $ ({self.nombre_transactions(registre)} transactions)")
         for enfant in self._enfants:
-            enfant.afficher(indent + 1)
+            enfant.afficher(indent + 1, registre)
 
 
 class Succursale(Composite):

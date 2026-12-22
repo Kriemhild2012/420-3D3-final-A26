@@ -14,23 +14,7 @@
 
 from composite import Succursale, Region, Compagnie
 from feuille import Employe
-
-_ventes = []   # chaque vente : {"employe": str, "montant": float, "categorie": str}
-
-
-def enregistrer_vente(employe_nom: str, montant: float, categorie: str) -> None:
-    _ventes.append({"employe": employe_nom, "montant": montant, "categorie": categorie})
-
-
-def total_par_categorie() -> dict:
-    totaux = {}
-    for v in _ventes:
-        totaux[v["categorie"]] = totaux.get(v["categorie"], 0.0) + v["montant"]
-    return totaux
-
-
-def historique() -> list:
-    return list(_ventes)
+from registre_ventes import RegistreVentes
 
 
 # ============================================================
@@ -39,17 +23,19 @@ def historique() -> list:
 
 if __name__ == "__main__":
 
+    registre = RegistreVentes()
+
     # Employés
     alice = Employe("Alice")
-    alice.enregistrer_vente(59.99, "Jeux vidéo")
-    alice.enregistrer_vente(24.50, "Cartes à collectionner")
+    alice.enregistrer_vente(59.99, "Jeux vidéo", registre)
+    alice.enregistrer_vente(24.50, "Cartes à collectionner", registre)
 
     bob   = Employe("Bob")
-    bob.enregistrer_vente(89.99, "Jeux vidéo")
+    bob.enregistrer_vente(89.99, "Jeux vidéo", registre)
 
     carol = Employe("Carol")
-    carol.enregistrer_vente(44.00, "Jeux de société")
-    carol.enregistrer_vente(12.75, "Cartes à collectionner")
+    carol.enregistrer_vente(44.00, "Jeux de société", registre)
+    carol.enregistrer_vente(12.75, "Cartes à collectionner", registre)
 
     # Succursales
     montreal = Succursale("Montréal-Centre")
@@ -68,8 +54,8 @@ if __name__ == "__main__":
     gamezone.ajouter(quebec)
 
     # Affichage
-    gamezone.afficher()
+    gamezone.afficher(registre=registre)
     print()
-    print(f"Ventes totales : {gamezone.ventes_totales():.2f} $")
-    print(f"Nombre de transactions : {gamezone.nombre_transactions(_ventes)}")
-    print(f"Totaux par catégorie : {total_par_categorie()}")
+    print(f"Ventes totales : {gamezone.ventes_totales(registre):.2f} $")
+    print(f"Nombre de transactions : {gamezone.nombre_transactions(registre)}")
+    print(f"Totaux par catégorie : {registre.total_par_categorie()}")

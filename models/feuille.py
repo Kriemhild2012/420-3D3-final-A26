@@ -1,5 +1,4 @@
 from composant_ventes import ComposantVentes
-from magasin import enregistrer_vente
 from registre_ventes import RegistreVentes
 
 class Feuille(ComposantVentes):
@@ -11,15 +10,15 @@ class Employe(Feuille):
         self._ventes = ventes
     
     def nombre_transactions(self, registre: RegistreVentes) -> int:
-        return registre.transactions_par_employe(self._nom)
+        return registre.transactions_par_employe(self.nom)
 
     def ventes_totales(self, registre: RegistreVentes) -> float:
-        return registre.ventes_par_employe(self._nom)
+        return registre.ventes_par_employe(self.nom)
 
-    def enregistrer_vente(self, montant: float, categorie: str) -> None:
+    def enregistrer_vente(self, montant: float, categorie: str, registre: RegistreVentes) -> None:
         self._ventes += montant
-        enregistrer_vente(self.nom, montant, categorie)
-    
-    def afficher(self, indent: int = 0) -> None:
+        registre.enregistrer(self.nom, montant, categorie)
+
+    def afficher(self, indent: int = 0, registre: RegistreVentes = None) -> None:
         prefix = "  " * indent
-        print(f"{prefix}👤 {self.nom} — {self.ventes_totales():.2f} $ ({self.nombre_transactions()} transactions)")
+        print(f"{prefix}👤 {self.nom} — {self.ventes_totales(registre):.2f} $ ({self.nombre_transactions(registre)} transactions)")
