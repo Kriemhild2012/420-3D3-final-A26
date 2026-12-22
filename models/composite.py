@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from .composant_ventes import ComposantVentes
+from composant_ventes import ComposantVentes
 
 
 class Composite(ABC, ComposantVentes):
