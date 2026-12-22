@@ -5,7 +5,7 @@ from composant_ventes import ComposantVentes
 class Composite(ABC, ComposantVentes):
     def __init__(self, nom: str):
         super().__init__(nom)
-        self._enfants = []
+        self._enfants : list[ComposantVentes] = []
 
     @abstractmethod
     def ajouter(self, enfant: ComposantVentes) -> None:
