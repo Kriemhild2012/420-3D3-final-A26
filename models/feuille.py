@@ -6,12 +6,10 @@ class Feuille(ComposantVentes):
     pass
 
 class Employe(Feuille):
-    def __init__(self, nom: str, ventes: float, categorie: str):
+    def __init__(self, nom: str, ventes: float = 0.0):
         super().__init__(nom)
         self._ventes = ventes
-        enregistrer_vente(nom, ventes, categorie)
     
-    @abstractmethod
     def nombre_transactions(self, ventes: list) -> int:
         count = 0
         for v in ventes:
@@ -19,11 +17,13 @@ class Employe(Feuille):
                 count += 1
         return count
     
-    @abstractmethod
-    def ventes_totales(self, ventes: list) -> float:
+    def ventes_totales(self) -> float:
         return self._ventes
+
+    def enregistrer_vente(self, montant: float, categorie: str) -> None:
+        self._ventes += montant
+        enregistrer_vente(self.nom, montant, categorie)
     
-    @abstractmethod
     def afficher(self, indent: int = 0) -> None:
         prefix = "  " * indent
         print(f"{prefix}👤 {self.nom} — {self.ventes_totales():.2f} $ ({self.nombre_transactions()} transactions)")
